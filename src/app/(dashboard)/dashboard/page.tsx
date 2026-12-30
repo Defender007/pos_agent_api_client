@@ -6,7 +6,7 @@ import { getAgents } from "@/lib/api/agents";
 import PageContainer from "@/components/layout/page-container";
 import { getServerPageError } from "@/lib/api/server-page-error";
 import { displayMerchantId } from "@/lib/merchant-id";
-import { displayBillerId, displayBillerName } from "@/lib/biller-display";
+import BillerSummary from "@/components/billers/biller-summary";
 import type { Agent } from "@/types/agent";
 
 function StatCard({
@@ -161,18 +161,11 @@ export default async function DashboardPage() {
                     {displayMerchantId(agent.merchantId)}
                   </td>
                   <td className="min-w-[220px] px-6 py-4 text-sm text-slate-700">
-                    {agent.billerId || agent.billerName ? (
-                      <div>
-                        <p className="font-medium text-slate-900">
-                          {displayBillerName(agent.billerName)}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          {displayBillerId(agent.billerId)}
-                        </p>
-                      </div>
-                    ) : (
-                      "—"
-                    )}
+                    <BillerSummary
+                      integration={agent.collectionIntegrationType}
+                      id={agent.billerId}
+                      name={agent.billerName}
+                    />
                   </td>
                   <td className="px-6 py-4 text-sm text-slate-700">
                     {agent.fullName}

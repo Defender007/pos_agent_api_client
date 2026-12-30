@@ -33,6 +33,7 @@ import { getListQuery, type PageSearchParams } from "@/lib/list-query";
 import { getServerPageError } from "@/lib/api/server-page-error";
 import { getBusinessSegmentLabel } from "@/lib/business-segments";
 import { displayMerchantId } from "@/lib/merchant-id";
+import BillerSummary from "@/components/billers/biller-summary";
 import { displayBillerId, displayBillerName } from "@/lib/biller-display";
 
 type Props = {
@@ -217,6 +218,14 @@ export default async function OrganizationDetailPage({
               <strong>Merchant ID:</strong>{" "}
               {displayMerchantId(organization.merchant_id)}
             </p>
+
+            {!organization.is_system &&
+              organization.organization_type !== "solopreneur_system" && (
+                <p>
+                  <strong>Collection Integration Type:</strong>{" "}
+                  {organization.collection_integration_type ?? "—"}
+                </p>
+              )}
 
             <p>
               <strong>Biller Name:</strong>{" "}
@@ -588,18 +597,11 @@ export default async function OrganizationDetailPage({
                       </td>
 
                       <td className="min-w-[220px] px-6 py-4 text-sm text-slate-700 align-middle">
-                        {agent.biller_id || agent.biller_name ? (
-                          <div>
-                            <p className="font-medium text-slate-900">
-                              {displayBillerName(agent.biller_name)}
-                            </p>
-                            <p className="mt-1 text-xs text-slate-500">
-                              {displayBillerId(agent.biller_id)}
-                            </p>
-                          </div>
-                        ) : (
-                          "—"
-                        )}
+                        <BillerSummary
+                          integration={agent.collection_integration_type}
+                          id={agent.biller_id}
+                          name={agent.biller_name}
+                        />
                       </td>
 
                       <td className="min-w-[150px] px-6 py-4 text-sm text-slate-700 align-middle">

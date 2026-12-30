@@ -1,3 +1,4 @@
+import type { CollectionIntegrationType } from "@/types/collection-integration";
 import { Agent } from "@/types/agent";
 import { cookies } from "next/headers";
 import { CreateAgentPayload } from "@/types/agent";
@@ -16,6 +17,7 @@ type AgentListApiItem = {
   id: string;
   agent_code: string;
   merchant_id: string | null;
+  collection_integration_type?: CollectionIntegrationType | null;
   biller_id: string | null;
   biller_name: string | null;
   first_name: string;
@@ -38,6 +40,7 @@ type SingleAgentApiResponse = {
     id: string;
     agent_code: string;
     merchant_id: string | null;
+    collection_integration_type?: CollectionIntegrationType | null;
     biller_id: string | null;
     biller_name: string | null;
     first_name: string;
@@ -77,6 +80,7 @@ function mapAgentListItem(agent: AgentListApiItem): Agent {
     id: agent.id,
     agentCode: agent.agent_code,
     merchantId: agent.merchant_id,
+    collectionIntegrationType: agent.collection_integration_type,
     billerId: agent.biller_id,
     billerName: agent.biller_name,
     fullName: `${agent.first_name} ${agent.last_name}`,
@@ -142,6 +146,7 @@ export async function getAgentById(agentId: string): Promise<Agent> {
     id: result.data.id,
     agentCode: result.data.agent_code,
     merchantId: result.data.merchant_id,
+    collectionIntegrationType: result.data.collection_integration_type,
     billerId: result.data.biller_id,
     billerName: result.data.biller_name,
     firstName: result.data.first_name,

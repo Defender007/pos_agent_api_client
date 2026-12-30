@@ -89,6 +89,10 @@ export default async function AgentDetailsPage({
               value={displayMerchantId(agent.merchantId)}
             />
             <DetailItem
+              label="Collection Integration Type"
+              value={agent.collectionIntegrationType}
+            />
+            <DetailItem
               label="Biller Name"
               value={displayBillerName(agent.billerName)}
             />
