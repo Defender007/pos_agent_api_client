@@ -1,3 +1,4 @@
+import type { CollectionIntegrationType, MerchantBillerInput } from "@/types/collection-integration";
 import { parseApiError } from "@/lib/api/api-error";
 import type { BusinessSegment } from "@/lib/business-segments";
 
@@ -16,6 +17,7 @@ export type Organization = {
   name: string;
   code: string | null;
   merchant_id: string | null;
+  collection_integration_type?: CollectionIntegrationType | null;
   biller_id: string | null;
   biller_name: string | null;
   registration_number: string | null;
@@ -40,7 +42,7 @@ export type MerchantIndemnitySummary = {
   version: string | null;
 };
 
-export async function createOrganization(payload: {
+type CreateOrganizationPayload = MerchantBillerInput & {
   name: string;
   code?: string | null;
   registration_number?: string | null;
@@ -52,8 +54,11 @@ export async function createOrganization(payload: {
   business_segment_other?: string | null;
   is_active: boolean;
   indemnity_accepted: boolean;
-  biller_id: string;
-}): Promise<Organization> {
+};
+
+export async function createOrganization(
+  payload: CreateOrganizationPayload,
+): Promise<Organization> {
   const token = getBankTokenFromBrowser();
 
   const response = await fetch(`${API_BASE_URL}/organizations`, {

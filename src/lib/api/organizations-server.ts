@@ -1,3 +1,4 @@
+import type { CollectionIntegrationType } from "@/types/collection-integration";
 import { cookies } from "next/headers";
 
 import { getServerApiBaseUrl } from "@/lib/api/api-config";
@@ -24,6 +25,7 @@ export type OrganizationAgent = {
   email: string;
   business_name: string;
   merchant_id: string | null;
+  collection_integration_type?: CollectionIntegrationType | null;
   biller_id: string | null;
   biller_name: string | null;
   agent_type?: "standard" | "solopreneur" | null;

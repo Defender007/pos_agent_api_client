@@ -23,7 +23,7 @@ import { getListQuery, type PageSearchParams } from "@/lib/list-query";
 import { getServerPageError } from "@/lib/api/server-page-error";
 import { getBusinessSegmentLabel } from "@/lib/business-segments";
 import { displayMerchantId } from "@/lib/merchant-id";
-import { displayBillerId, displayBillerName } from "@/lib/biller-display";
+import BillerSummary from "@/components/billers/biller-summary";
 
 type Props = {
   searchParams: Promise<PageSearchParams>;
@@ -206,18 +206,13 @@ export default async function OrganizationsPage({ searchParams }: Props) {
                 </td>
 
                 <td className="min-w-[220px] px-6 py-4">
-                  {org.biller_id || org.biller_name ? (
-                    <div>
-                      <p className="font-medium text-slate-900">
-                        {displayBillerName(org.biller_name)}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {displayBillerId(org.biller_id)}
-                      </p>
-                    </div>
-                  ) : (
-                    "—"
-                  )}
+                  <BillerSummary
+                    integration={org.is_system || org.organization_type === "solopreneur_system"
+                        ? null
+                        : org.collection_integration_type}
+                    id={org.biller_id}
+                    name={org.biller_name}
+                  />
                 </td>
 
                 <td className="px-6 py-4">

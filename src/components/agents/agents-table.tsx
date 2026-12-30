@@ -3,7 +3,7 @@ import { Agent } from "@/types/agent";
 import Link from "next/link";
 import { EmptyState } from "@/components/list/list-controls";
 import { displayMerchantId } from "@/lib/merchant-id";
-import { displayBillerId, displayBillerName } from "@/lib/biller-display";
+import BillerSummary from "@/components/billers/biller-summary";
 
 type AgentsTableProps = {
   agents: Agent[];
@@ -56,18 +56,11 @@ export default function AgentsTable({ agents }: AgentsTableProps) {
             </td>
 
             <td className="min-w-[220px] px-4 py-4 text-sm text-slate-700 align-middle">
-              {agent.billerId || agent.billerName ? (
-                <div>
-                  <p className="font-medium text-slate-900">
-                    {displayBillerName(agent.billerName)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {displayBillerId(agent.billerId)}
-                  </p>
-                </div>
-              ) : (
-                "—"
-              )}
+              <BillerSummary
+                integration={agent.collectionIntegrationType}
+                id={agent.billerId}
+                name={agent.billerName}
+              />
             </td>
 
             <td className="min-w-[150px] px-4 py-4 text-sm text-slate-700 align-middle">

@@ -1,3 +1,4 @@
+import type { CollectionIntegrationType } from "@/types/collection-integration";
 export type AgentStatus =
   | "active"
   | "suspended"
@@ -22,6 +23,7 @@ export type Agent = {
   id: string;
   agentCode: string;
   merchantId: string | null;
+  collectionIntegrationType?: CollectionIntegrationType | null;
   billerId: string | null;
   billerName: string | null;
   firstName?: string;

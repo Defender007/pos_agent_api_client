@@ -1,3 +1,4 @@
+import type { CollectionIntegrationType } from "@/types/collection-integration";
 export type BankAgentReviewDecision = "approved" | "rejected";
 
 export type BankAgentReviewPayload = {
@@ -50,6 +51,7 @@ export type BankAgent = {
   email?: string | null;
   business_name: string;
   merchant_id: string | null;
+  collection_integration_type?: CollectionIntegrationType | null;
   biller_id: string | null;
   biller_name: string | null;
   registration_number?: string | null;

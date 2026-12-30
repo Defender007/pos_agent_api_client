@@ -150,6 +150,10 @@ export default async function BankAgentReviewPage({
                 value={displayMerchantId(agent.merchant_id)}
               />
               <DetailItem
+                label="Collection Integration Type"
+                value={agent.collection_integration_type}
+              />
+              <DetailItem
                 label="Biller Name"
                 value={displayBillerName(agent.biller_name)}
               />
