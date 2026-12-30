@@ -1,15 +1,18 @@
 import { parseApiError } from "@/lib/api/api-error";
 import { getClientApiBaseUrl } from "@/lib/api/api-config";
 import type { BusinessSegment } from "@/lib/business-segments";
+import type {
+  CollectionIntegrationType,
+  MerchantBillerInput,
+} from "@/types/collection-integration";
 
-export type CreateSolopreneurAgentPayload = {
+export type CreateSolopreneurAgentPayload = MerchantBillerInput & {
   first_name: string;
   middle_name: string | null;
   last_name: string;
   phone: string;
   email: string;
   business_name: string;
-  biller_id: string;
   registration_number: string | null;
   business_segment: BusinessSegment;
   business_segment_other: string | null;
@@ -30,6 +33,7 @@ export type CreateSolopreneurAgentPayload = {
 export type SolopreneurAgentResponse = {
   id: string;
   agent_code: string;
+  collection_integration_type: CollectionIntegrationType;
   merchant_id: string | null;
   biller_id: string | null;
   biller_name: string | null;
